@@ -1,1 +1,20 @@
-{"name":"Kütüphane Yönetim Sistemi","short_name":"Kütüphane","start_url":"./","scope":"./","display":"standalone","background_color":"#f6f8f7","theme_color":"#173b35","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
+
+{
+  "name": "Kütüphane Yönetim Sistemi",
+  "short_name": "Kütüphane",
+  "description": "Kitap, kullanıcı ve ödünç işlemlerini yöneten kütüphane yönetim sistemi.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f7f6",
+  "theme_color": "#173b35",
+  "lang": "tr",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
