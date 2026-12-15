@@ -1,26 +1,210 @@
+
 <!doctype html>
 <html lang="tr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#173b35"><meta name="description" content="Kitap, kullanıcı ve ödünç işlemlerini yöneten kütüphane yönetim sistemi.">
-<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml">
-<title>Kütüphane Yönetim Sistemi</title><link rel="stylesheet" href="style.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#173b35">
+    <meta name="description" content="Kitap, kullanıcı ve ödünç işlemlerini yöneten kütüphane yönetim sistemi.">
+
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" href="./icon.svg" type="image/svg+xml">
+
+    <title>Kütüphane Yönetim Sistemi</title>
+    <link rel="stylesheet" href="./style.css">
 </head>
+
 <body>
 <div class="shell">
-<aside class="sidebar"><div class="brand"><div class="brand-icon">K</div><div><b>Kütüphane</b><small>Yönetim Sistemi</small></div></div>
-<nav><button class="nav active" data-view="dashboard">▦ <span>Genel Bakış</span></button><button class="nav" data-view="books">▤ <span>Kitaplar</span></button><button class="nav" data-view="users">♙ <span>Kullanıcılar</span></button><button class="nav" data-view="loans">⇄ <span>Ödünç İşlemleri</span></button></nav>
-<div class="side-note"><span class="dot"></span> Yerel demo sürümü<small>Veriler bu tarayıcıda saklanır.</small></div></aside>
-<main class="main"><header><div><p class="eyebrow">KÜTÜPHANE / YÖNETİM</p><h1 id="pageTitle">Genel Bakış</h1></div><div class="header-right"><span class="today" id="today"></span><button class="primary" id="quickAdd">＋ Yeni Kitap</button></div></header>
-<section id="dashboard" class="view"><div class="welcome"><div><p class="eyebrow light">HOŞ GELDİNİZ</p><h2>Kütüphaneniz kontrol altında.</h2><p>Kitap koleksiyonunu, üyeleri ve ödünç işlemlerini tek yerden yönetin.</p></div><div class="welcome-mark">▤</div></div>
-<div class="stats"><article class="stat"><span>Toplam kitap</span><b id="statBooks">—</b><small>Koleksiyondaki kayıtlar</small></article><article class="stat"><span>Mevcut kitap</span><b id="statAvailable">—</b><small>Ödünç verilebilir</small></article><article class="stat"><span>Kullanıcılar</span><b id="statUsers">—</b><small>Kayıtlı üyeler</small></article><article class="stat"><span>Aktif ödünç</span><b id="statLoans">—</b><small>Henüz iade edilmedi</small></article></div>
-<div class="panel"><div class="panel-head"><div><h3>Son ödünç işlemleri</h3><p>En son oluşturulan kayıtlar</p></div><button class="text-btn" data-goto="loans">Tümünü gör →</button></div><div id="recentLoans"></div></div></section>
-<section id="books" class="view hidden"><div class="toolbar"><div class="search">⌕ <input id="bookSearch" placeholder="Kitap adı veya yazar ara..."></div><button class="primary" id="addBook">＋ Kitap Ekle</button></div><div class="panel table-panel"><div class="panel-head"><div><h3>Kitap koleksiyonu</h3><p id="bookCount">Kayıtlı kitaplar</p></div></div><div class="table-wrap"><table><thead><tr><th>KİTAP</th><th>KATEGORİ</th><th>YIL</th><th>DURUM</th><th>İŞLEM</th></tr></thead><tbody id="booksBody"></tbody></table></div></div></section>
-<section id="users" class="view hidden"><div class="toolbar"><div><h3>Kütüphane üyeleri</h3><p class="muted">Kayıtlı kullanıcıları yönetin.</p></div><button class="primary" id="addUser">＋ Kullanıcı Ekle</button></div><div class="cards" id="usersGrid"></div></section>
-<section id="loans" class="view hidden"><div class="toolbar"><div><h3>Ödünç ve iade takibi</h3><p class="muted">Kitapların kimde olduğunu takip edin.</p></div><button class="primary" id="addLoan">＋ Ödünç Ver</button></div><div class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>KİTAP</th><th>KULLANICI</th><th>ALIŞ TARİHİ</th><th>DURUM</th><th>İŞLEM</th></tr></thead><tbody id="loansBody"></tbody></table></div></div></section>
-<footer>© <span id="year"></span> Kütüphane Yönetim Sistemi <span>Web sürümü · Öğrenci projesi</span></footer>
-</main></div>
-<dialog id="modal"><form method="dialog" id="modalForm"><div class="modal-head"><div><p class="eyebrow">KÜTÜPHANE KAYDI</p><h2 id="modalTitle">Yeni kayıt</h2></div><button class="close" value="cancel" aria-label="Kapat">×</button></div><div id="modalFields"></div><div class="modal-actions"><button class="secondary" value="cancel">Vazgeç</button><button class="primary" id="saveModal" value="default">Kaydet</button></div></form></dialog>
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">K</div>
+            <div>
+                <b>Kütüphane</b>
+                <small>Yönetim Sistemi</small>
+            </div>
+        </div>
+
+        <nav>
+            <button class="nav active" data-view="dashboard">▦ <span>Genel Bakış</span></button>
+            <button class="nav" data-view="books">▤ <span>Kitaplar</span></button>
+            <button class="nav" data-view="users">♙ <span>Kullanıcılar</span></button>
+            <button class="nav" data-view="loans">⇄ <span>Ödünç İşlemleri</span></button>
+        </nav>
+
+        <div class="side-note">
+            <span class="dot"></span> Yerel demo sürümü
+            <small>Veriler bu tarayıcıda saklanır.</small>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header>
+            <div>
+                <p class="eyebrow">KÜTÜPHANE / YÖNETİM</p>
+                <h1 id="pageTitle">Genel Bakış</h1>
+            </div>
+            <div class="header-right">
+                <span class="today" id="today"></span>
+                <button class="primary" id="quickAdd">＋ Yeni Kitap</button>
+            </div>
+        </header>
+
+        <section id="dashboard" class="view">
+            <div class="welcome">
+                <div>
+                    <p class="eyebrow light">HOŞ GELDİNİZ</p>
+                    <h2>Kütüphaneniz kontrol altında.</h2>
+                    <p>Kitap koleksiyonunu, üyeleri ve ödünç işlemlerini tek yerden yönetin.</p>
+                </div>
+                <div class="welcome-mark">▤</div>
+            </div>
+
+            <div class="stats">
+                <article class="stat">
+                    <span>Toplam kitap</span>
+                    <b id="statBooks">—</b>
+                    <small>Koleksiyondaki kayıtlar</small>
+                </article>
+                <article class="stat">
+                    <span>Mevcut kitap</span>
+                    <b id="statAvailable">—</b>
+                    <small>Ödünç verilebilir</small>
+                </article>
+                <article class="stat">
+                    <span>Kullanıcılar</span>
+                    <b id="statUsers">—</b>
+                    <small>Kayıtlı üyeler</small>
+                </article>
+                <article class="stat">
+                    <span>Aktif ödünç</span>
+                    <b id="statLoans">—</b>
+                    <small>Henüz iade edilmedi</small>
+                </article>
+            </div>
+
+            <div class="panel">
+                <div class="panel-head">
+                    <div>
+                        <h3>Son ödünç işlemleri</h3>
+                        <p>En son oluşturulan kayıtlar</p>
+                    </div>
+                    <button class="text-btn" data-goto="loans">Tümünü gör →</button>
+                </div>
+                <div id="recentLoans"></div>
+            </div>
+        </section>
+
+        <section id="books" class="view hidden">
+            <div class="toolbar">
+                <div class="search">
+                    ⌕ <input id="bookSearch" placeholder="Kitap adı veya yazar ara...">
+                </div>
+                <button class="primary" id="addBook">＋ Kitap Ekle</button>
+            </div>
+
+            <div class="panel table-panel">
+                <div class="panel-head">
+                    <div>
+                        <h3>Kitap koleksiyonu</h3>
+                        <p id="bookCount">Kayıtlı kitaplar</p>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>KİTAP</th>
+                                <th>KATEGORİ</th>
+                                <th>YIL</th>
+                                <th>DURUM</th>
+                                <th>İŞLEM</th>
+                            </tr>
+                        </thead>
+                        <tbody id="booksBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="users" class="view hidden">
+            <div class="toolbar">
+                <div>
+                    <h3>Kütüphane üyeleri</h3>
+                    <p class="muted">Kayıtlı kullanıcıları yönetin.</p>
+                </div>
+                <button class="primary" id="addUser">＋ Kullanıcı Ekle</button>
+            </div>
+            <div class="cards" id="usersGrid"></div>
+        </section>
+
+        <section id="loans" class="view hidden">
+            <div class="toolbar">
+                <div>
+                    <h3>Ödünç ve iade takibi</h3>
+                    <p class="muted">Kitapların kimde olduğunu takip edin.</p>
+                </div>
+                <button class="primary" id="addLoan">＋ Ödünç Ver</button>
+            </div>
+
+            <div class="panel table-panel">
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>KİTAP</th>
+                                <th>KULLANICI</th>
+                                <th>ALIŞ TARİHİ</th>
+                                <th>DURUM</th>
+                                <th>İŞLEM</th>
+                            </tr>
+                        </thead>
+                        <tbody id="loansBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            © <span id="year"></span> Kütüphane Yönetim Sistemi
+            <span>Web sürümü · Öğrenci projesi</span>
+        </footer>
+    </main>
+</div>
+
+<dialog id="modal">
+    <form method="dialog" id="modalForm">
+        <div class="modal-head">
+            <div>
+                <p class="eyebrow">KÜTÜPHANE KAYDI</p>
+                <h2 id="modalTitle">Yeni kayıt</h2>
+            </div>
+            <button class="close" value="cancel" aria-label="Kapat">×</button>
+        </div>
+
+        <div id="modalFields"></div>
+
+        <div class="modal-actions">
+            <button class="secondary" value="cancel">Vazgeç</button>
+            <button class="primary" id="saveModal" value="default">Kaydet</button>
+        </div>
+    </form>
+</dialog>
+
 <div id="toast" role="status" aria-live="polite"></div>
-</main><script src="app.js"></script>
-</body></html>
+
+<script src="./app.js"></script>
+
+<script>
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+            .then(() => console.log('Service Worker başarıyla kaydedildi.'))
+            .catch(error => console.error('Service Worker hatası:', error));
+    });
+}
+</script>
+
+</body>
+</html>
